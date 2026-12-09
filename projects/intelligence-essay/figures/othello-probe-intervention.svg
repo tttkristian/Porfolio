@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <title>Li et al. (2023): probing and intervening on Othello-GPT's internal board</title>
+  <rect width="900" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <!-- Section labels -->
+  <text x="20" y="30" font-size="16" font-weight="700" fill="#1f4e79">Step 1 — Probe: can the board be READ from the activations?</text>
+  <text x="20" y="260" font-size="16" font-weight="700" fill="#c0392b">Step 2 — Intervention: does EDITING that board change the moves?</text>
+
+  <!-- Step 1 -->
+  <rect x="20" y="60" width="170" height="70" rx="8" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="105" y="88" text-anchor="middle" font-weight="600">Move sequence</text>
+  <text x="105" y="110" text-anchor="middle" fill="#444">e.g. F5, D6, C3, …</text>
+
+  <line x1="190" y1="95" x2="240" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="240" y="50" width="200" height="90" rx="8" fill="#f7f7f7" stroke="#333"/>
+  <text x="340" y="80" text-anchor="middle" font-weight="600">Othello-GPT</text>
+  <text x="340" y="100" text-anchor="middle" fill="#444">8-layer transformer, trained</text>
+  <text x="340" y="118" text-anchor="middle" fill="#444">only to predict a legal next move</text>
+
+  <line x1="440" y1="95" x2="510" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="475" y="85" text-anchor="middle" font-size="12" fill="#444">next move</text>
+
+  <rect x="510" y="70" width="130" height="50" rx="8" fill="#eaf6ea" stroke="#2e7d32"/>
+  <text x="575" y="100" text-anchor="middle" font-weight="600">Legal move</text>
+
+  <!-- probe branch -->
+  <line x1="340" y1="140" x2="340" y2="185" stroke="#1f4e79" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="350" y="168" font-size="12" fill="#1f4e79">hidden activations</text>
+  <rect x="270" y="185" width="140" height="44" rx="8" fill="#eef3f8" stroke="#1f4e79"/>
+  <text x="340" y="212" text-anchor="middle" font-weight="600">Probe (small MLP)</text>
+  <line x1="410" y1="207" x2="470" y2="207" stroke="#1f4e79" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- small board read -->
+  <g transform="translate(475,170)">
+    <rect width="72" height="72" fill="#2e7d32"/>
+    <g stroke="#1b5e20" stroke-width="1">
+      <line x1="18" y1="0" x2="18" y2="72"/><line x1="36" y1="0" x2="36" y2="72"/><line x1="54" y1="0" x2="54" y2="72"/>
+      <line x1="0" y1="18" x2="72" y2="18"/><line x1="0" y1="36" x2="72" y2="36"/><line x1="0" y1="54" x2="72" y2="54"/>
+    </g>
+    <circle cx="27" cy="27" r="7" fill="#fff"/><circle cx="45" cy="27" r="7" fill="#000"/>
+    <circle cx="27" cy="45" r="7" fill="#000"/><circle cx="45" cy="45" r="7" fill="#fff"/>
+    <circle cx="45" cy="63" r="7" fill="#000"/>
+  </g>
+  <text x="560" y="200" font-size="13">Board recovered:</text>
+  <text x="560" y="218" font-size="13">black / white / empty</text>
+  <text x="560" y="236" font-size="13">for each of the 64 tiles</text>
+  <text x="680" y="100" font-size="13" fill="#444">Model never saw a board</text>
+  <text x="680" y="118" font-size="13" fill="#444">or the rules of the game.</text>
+
+  <line x1="20" y1="245" x2="880" y2="245" stroke="#ccc"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(30,300)">
+    <rect width="72" height="72" fill="#2e7d32"/>
+    <g stroke="#1b5e20" stroke-width="1">
+      <line x1="18" y1="0" x2="18" y2="72"/><line x1="36" y1="0" x2="36" y2="72"/><line x1="54" y1="0" x2="54" y2="72"/>
+      <line x1="0" y1="18" x2="72" y2="18"/><line x1="0" y1="36" x2="72" y2="36"/><line x1="0" y1="54" x2="72" y2="54"/>
+    </g>
+    <circle cx="27" cy="27" r="7" fill="#fff"/><circle cx="45" cy="27" r="7" fill="#000"/>
+    <circle cx="27" cy="45" r="7" fill="#000"/><circle cx="45" cy="45" r="7" fill="#fff"/>
+    <circle cx="45" cy="63" r="7" fill="#000"/>
+  </g>
+  <text x="66" y="295" text-anchor="middle" font-size="13">Internal board</text>
+
+  <line x1="110" y1="336" x2="205" y2="336" stroke="#c0392b" stroke-width="2" marker-end="url(#r)"/>
+  <text x="157" y="326" text-anchor="middle" font-size="12" fill="#c0392b">edit activations</text>
+  <text x="157" y="356" text-anchor="middle" font-size="12" fill="#c0392b">(flip one tile)</text>
+
+  <g transform="translate(210,300)">
+    <rect width="72" height="72" fill="#2e7d32"/>
+    <g stroke="#1b5e20" stroke-width="1">
+      <line x1="18" y1="0" x2="18" y2="72"/><line x1="36" y1="0" x2="36" y2="72"/><line x1="54" y1="0" x2="54" y2="72"/>
+      <line x1="0" y1="18" x2="72" y2="18"/><line x1="0" y1="36" x2="72" y2="36"/><line x1="0" y1="54" x2="72" y2="54"/>
+    </g>
+    <circle cx="27" cy="27" r="7" fill="#fff"/><circle cx="45" cy="27" r="7" fill="#000"/>
+    <circle cx="27" cy="45" r="7" fill="#000"/><circle cx="45" cy="45" r="7" fill="#fff"/>
+    <circle cx="45" cy="63" r="7" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+  </g>
+  <text x="246" y="295" text-anchor="middle" font-size="13">Edited board</text>
+
+  <line x1="290" y1="336" x2="370" y2="336" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="330" y="326" text-anchor="middle" font-size="12" fill="#444">rest of model</text>
+
+  <rect x="370" y="300" width="240" height="72" rx="8" fill="#eaf6ea" stroke="#2e7d32"/>
+  <text x="490" y="328" text-anchor="middle" font-weight="600">Predicted moves change</text>
+  <text x="490" y="350" text-anchor="middle" fill="#444">to the ones legal on the EDITED board</text>
+
+  <rect x="630" y="290" width="250" height="160" rx="8" fill="#fdf1ee" stroke="#c0392b"/>
+  <text x="645" y="315" font-weight="700" fill="#c0392b">Why the intervention matters</text>
+  <text x="645" y="340" font-size="13">A probe alone could find a</text>
+  <text x="645" y="358" font-size="13">correlation the model never uses.</text>
+  <text x="645" y="384" font-size="13">If editing the board changes the</text>
+  <text x="645" y="402" font-size="13">moves, the model actually USES</text>
+  <text x="645" y="420" font-size="13">it to decide: a causal world</text>
+  <text x="645" y="438" font-size="13">representation.</text>
+
+  <text x="20" y="410" font-size="12" fill="#666">Diagram drawn for this portfolio; simplified from Li et al. (2023), ICLR.</text>
+  <text x="20" y="428" font-size="12" fill="#666">Boards show only part of the 8×8 grid.</text>
+</svg>
